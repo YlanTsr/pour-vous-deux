@@ -57,8 +57,7 @@ function avancer(dt) {
 let avant = 0, lent = 0, mesures = 0;
 function image(ms) {
   requestAnimationFrame(image);
-  const brut = (ms - avant) / 1000; avant = ms;
-  if (brut > 0.5) return; // retour d'arrière-plan
+  const brut = Math.min((ms - avant) / 1000, 1); avant = ms; // au retour d'arrière-plan, on reprend où on en était
   // petits pas de temps : si l'affichage ralentit, l'histoire garde son rythme
   const pas = Math.max(1, Math.ceil(brut / 0.04)); for (let i = 0; i < pas; i++) avancer(brut / pas);
   rendu.render(acte.scene, acte.camera);
