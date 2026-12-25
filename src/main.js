@@ -59,7 +59,9 @@ function image(ms) {
   requestAnimationFrame(image);
   const brut = (ms - avant) / 1000; avant = ms;
   if (brut > 0.5) return; // retour d'arrière-plan
-  avancer(Math.min(brut, 0.05)); rendu.render(acte.scene, acte.camera);
+  // petits pas de temps : si l'affichage ralentit, l'histoire garde son rythme
+  const pas = Math.max(1, Math.ceil(brut / 0.04)); for (let i = 0; i < pas; i++) avancer(brut / pas);
+  rendu.render(acte.scene, acte.camera);
   // si le téléphone peine, on réduit un peu la finesse plutôt que la fluidité
   lent += brut; if (++mesures === 45) { if (lent / 45 > 0.026 && menage > 0.65) { menage -= 0.12; cadrer(); } lent = mesures = 0; }
 }
