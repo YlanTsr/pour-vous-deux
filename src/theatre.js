@@ -101,7 +101,7 @@ function acteur({ habit, bas, peau, cheveux, genre }) {
 /* --------------------------------------------------------------- théâtre */
 
 export class Theatre {
-  constructor({ rendu, calme }) {
+  constructor({ calme }) {
     this.calme = calme; const s = this.scene = new THREE.Scene(); s.background = new THREE.Color('#12030a'); s.fog = new THREE.Fog('#2a0810', 13, 34);
     this.camera = new THREE.PerspectiveCamera(52, 0.46, 0.15, 60);
     this.or = matiere('#e6b152', { rough: 0.36, metalness: 0.45, rim: 0.6, emissive: '#5a2e08', emissiveIntensity: 0.32 });

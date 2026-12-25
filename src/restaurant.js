@@ -47,7 +47,7 @@ export class Restaurant {
     s.traverse((o) => { if (o.isMesh && o.userData.ombre === undefined && !o.isSprite) { o.receiveShadow = true; } });
     this.t = 0; this.doigt = 0; this.eclat = 0; this.vise = V(0, 1.4, 0); this.touche = false; this.dejaTouche = false; this.sombreDepuis = 0;
     this.decouvert = { papa: 0, maman: 0 }; this.tempsEclaire = 0; this.finale = -1; this.surprise = { papa: 0, maman: 0 };
-    this.prochain = 3; this.action = null; this.bougie = 0; this.extinction = 0; this.rayon = new THREE.Raycaster(); this._av = V();
+    this.prochain = 3; this.action = null; this.bougie = 0; this.rayon = new THREE.Raycaster(); this._av = V();
   }
 
   _decor() {
@@ -216,11 +216,10 @@ export class Restaurant {
       if (f > 1.42 && f < 2.3) { const u = (f - 1.42) / 0.88; L.jette(Math.sin(u * 9) * 0.03 * (1 - u), mix(CHOC.y + 0.16, MECHE.y, u * u), mix(CHOC.z + 0.05, MECHE.z, u), 0, 0, 0, 0.075, 0.35); }
       this.bougie = lisse(2.25, 4.6, f);
     }
-    if (this.extinction > 0) { this.extinction += dt; this.bougie *= lisse(1.06, 1, this.extinction); this.doigt *= lisse(1.6, 1, this.extinction); }
-    const vac = 0.92 + 0.05 * Math.sin(t * 9.1) + 0.03 * Math.sin(t * 23), souffle = this.extinction ? 1 + 0.5 * Math.sin(this.extinction * 40) * lisse(0.4, 1, this.extinction) : 1;
+    const vac = 0.92 + 0.05 * Math.sin(t * 9.1) + 0.03 * Math.sin(t * 23);
     const eclat = this.finale >= 0 ? lisse(0.1, 0.9, this.finale) * lisse(4, 2.4, this.finale) : 0;
-    this.feu.intensity = 1.25 * this.bougie * vac * souffle + 0.5 * eclat; this.ambiance.intensity = 0.85 * this.bougie + 0.05 * eclat; this.face.intensity = 4.2 * this.bougie + 1.1 * eclat; this.matCire.emissiveIntensity = 0.5 * this.bougie;
-    this.flamme.material.uniforms.t.value = t; this.flamme.material.uniforms.f.value = lisse(0, 0.06, this.bougie) * souffle; this.halo.material.opacity = 0.42 * lisse(0, 0.3, this.bougie) * vac;
+    this.feu.intensity = 1.25 * this.bougie * vac + 0.5 * eclat; this.ambiance.intensity = 0.85 * this.bougie + 0.05 * eclat; this.face.intensity = 4.2 * this.bougie + 1.1 * eclat; this.matCire.emissiveIntensity = 0.5 * this.bougie;
+    this.flamme.material.uniforms.t.value = t; this.flamme.material.uniforms.f.value = lisse(0, 0.06, this.bougie); this.halo.material.opacity = 0.42 * lisse(0, 0.3, this.bougie) * vac;
     // ---- personnages
     for (const [n, p] of vus) {
       const autre = p === papa ? maman : papa, s = p === papa ? 1 : -1, lum = this[n + 'Lum'], verreP = p === papa ? vp : vm;
